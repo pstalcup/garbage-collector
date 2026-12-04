@@ -33,6 +33,7 @@ import {
   turnsNeededForNextAdventure,
 } from "../resources/stillsuit";
 import { globalOptions } from "../config";
+import { everythingLooksEquipment } from "../resources/blackSunglasses";
 import { estimatedGarboTurns } from "../turns";
 
 const famExpValue = new Map<Familiar, Delayed<number>>([
@@ -64,6 +65,8 @@ const famExpValue = new Map<Familiar, Delayed<number>>([
 export type FreeFightOutfitMenuOptions = {
   duplicate?: boolean;
   familiarOptions?: FamiliarMenuOptions;
+  // The fight grants an Everything Looks effect, so wear gear that shortens it if a slot is free.
+  everythingLooks?: boolean;
 };
 export function freeFightOutfit(
   spec: OutfitSpec = {},
@@ -82,6 +85,11 @@ export function freeFightOutfit(
     computedSpec,
     new Error(`Failed to construct outfit from spec ${JSON.stringify(spec)}!`),
   );
+
+  // After the spec, so these never take a slot that a peridot or BCZ target needs
+  if (options.everythingLooks) {
+    for (const item of everythingLooksEquipment()) outfit.equip(item);
+  }
 
   if (location.environment === "underwater") outfit.modifier.push("+sea");
 
