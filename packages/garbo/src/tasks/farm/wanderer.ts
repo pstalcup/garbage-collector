@@ -81,7 +81,6 @@ import {
   guaranteedBullseye,
   safeToAttemptBullseye,
 } from "../../resources/everfullDarts";
-import { everythingLooksSpec } from "../../resources/blackSunglasses";
 import { bestMidnightAvailable } from "../../resources/gingerbread";
 import { shouldFillLatte, tryFillLatte } from "../../resources/latte";
 import { willYachtzee } from "../../resources/yachtzee";
@@ -454,26 +453,28 @@ const BarfTurnTasks: GarboTask[] = [
     outfit: () => meatTargetOutfit({}, $location.none),
     combat: new GarboStrategy(() => Macro.target("envyfish egg")),
   },
-  wanderTask("yellow ray", everythingLooksSpec(), {
-    name: "Cheese Wizard Fondeluge",
-    ready: () => have($skill`Fondeluge`) && romanticMonsterImpossible(),
-    completed: () => have($effect`Everything Looks Yellow`),
-    combat: new GarboStrategy(() =>
-      Macro.if_(globalOptions.target, Macro.meatKill())
-        .refractedGaze()
-        .familiarActions()
-        .duplicate()
-        .skill($skill`Fondeluge`),
-    ),
-    duplicate: true,
-    sobriety: "sober",
-  }),
   wanderTask(
     "yellow ray",
-    everythingLooksSpec({
-      shirt: $items`Jurassic Parka`,
-      modes: { parka: "dilophosaur" },
-    }),
+    {},
+    {
+      name: "Cheese Wizard Fondeluge",
+      ready: () => have($skill`Fondeluge`) && romanticMonsterImpossible(),
+      completed: () => have($effect`Everything Looks Yellow`),
+      combat: new GarboStrategy(() =>
+        Macro.if_(globalOptions.target, Macro.meatKill())
+          .refractedGaze()
+          .familiarActions()
+          .duplicate()
+          .skill($skill`Fondeluge`),
+      ),
+      duplicate: true,
+      sobriety: "sober",
+    },
+    { everythingLooks: true },
+  ),
+  wanderTask(
+    "yellow ray",
+    { shirt: $items`Jurassic Parka`, modes: { parka: "dilophosaur" } },
     {
       name: "Spit Acid",
       ready: () => have($item`Jurassic Parka`) && romanticMonsterImpossible(),
@@ -488,6 +489,7 @@ const BarfTurnTasks: GarboTask[] = [
       sobriety: "sober",
       duplicate: true,
     },
+    { everythingLooks: true },
   ),
   wanderTask(
     "freefight (no items)",
@@ -512,22 +514,27 @@ const BarfTurnTasks: GarboTask[] = [
       sobriety: "sober",
     },
   ),
-  wanderTask("freefight", everythingLooksSpec(), {
-    name: "Pig Skinner Free-For-All",
-    ready: () => have($skill`Free-For-All`) && romanticMonsterImpossible(),
-    completed: () => have($effect`Everything Looks Red`),
-    combat: new GarboStrategy(() =>
-      Macro.if_(globalOptions.target, Macro.meatKill())
-        .refractedGaze()
-        .familiarActions()
-        .skill($skill`Free-For-All`),
-    ),
-    sobriety: "sober",
-    duplicate: true,
-  }),
+  wanderTask(
+    "freefight",
+    {},
+    {
+      name: "Pig Skinner Free-For-All",
+      ready: () => have($skill`Free-For-All`) && romanticMonsterImpossible(),
+      completed: () => have($effect`Everything Looks Red`),
+      combat: new GarboStrategy(() =>
+        Macro.if_(globalOptions.target, Macro.meatKill())
+          .refractedGaze()
+          .familiarActions()
+          .skill($skill`Free-For-All`),
+      ),
+      sobriety: "sober",
+      duplicate: true,
+    },
+    { everythingLooks: true },
+  ),
   wanderTask(
     "conditional freefight",
-    everythingLooksSpec({
+    {
       offhand:
         guaranteedBullseye() || have($item`spring shoes`)
           ? []
@@ -538,7 +545,7 @@ const BarfTurnTasks: GarboTask[] = [
           ? []
           : $item`spring shoes`,
       modifier: guaranteedBullseye() ? [] : "Monster Level",
-    }),
+    },
     {
       name: "Darts: Bullseye",
       ready: safeToAttemptBullseye,
@@ -553,6 +560,7 @@ const BarfTurnTasks: GarboTask[] = [
       sobriety: "sober",
       duplicate: true,
     },
+    { everythingLooks: true },
   ),
   wanderTask(
     "freefight",
@@ -590,11 +598,11 @@ const BarfTurnTasks: GarboTask[] = [
   ),
   wanderTask(
     "freerun",
-    everythingLooksSpec(() => ({
+    () => ({
       equip: $items`spring shoes, carnivorous potted plant`.filter((i) =>
         have(i),
       ),
-    })),
+    }),
     {
       name: "Spring Shoes Freerun",
       ready: () =>
@@ -621,6 +629,7 @@ const BarfTurnTasks: GarboTask[] = [
       familiarOptions: {
         mode: "run",
       },
+      everythingLooks: true,
     },
   ),
   {
