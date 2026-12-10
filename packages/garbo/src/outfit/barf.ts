@@ -29,6 +29,8 @@ import {
   undelay,
 } from "libram";
 import { barfFamiliar } from "../familiar/barfFamiliar";
+import { canOpenRedPresent } from "../familiar/lib";
+import { equipEverythingLooksEquipment } from "../resources/blackSunglasses";
 import { chooseBjorn } from "./bjorn";
 import { bonusGear, toyCupidBow } from "./dropsgear";
 import {
@@ -191,6 +193,11 @@ export function computeBarfOutfit(
 
   if (getKramcoWandererChance() > 0.05) {
     outfit.equip($item`Kramco Sausage-o-Matic™`);
+  }
+
+  // Opening a big red present grants Everything Looks Red
+  if (spec.familiar === $familiar`Crimbo Shrub` && canOpenRedPresent()) {
+    equipEverythingLooksEquipment(outfit);
   }
 
   if (!sim) {

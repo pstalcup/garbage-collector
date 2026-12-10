@@ -470,6 +470,7 @@ const BarfTurnTasks: GarboTask[] = [
       duplicate: true,
       sobriety: "sober",
     },
+    { everythingLooks: true },
   ),
   wanderTask(
     "yellow ray",
@@ -488,6 +489,7 @@ const BarfTurnTasks: GarboTask[] = [
       sobriety: "sober",
       duplicate: true,
     },
+    { everythingLooks: true },
   ),
   wanderTask(
     "freefight (no items)",
@@ -528,6 +530,7 @@ const BarfTurnTasks: GarboTask[] = [
       sobriety: "sober",
       duplicate: true,
     },
+    { everythingLooks: true },
   ),
   wanderTask(
     "conditional freefight",
@@ -557,6 +560,7 @@ const BarfTurnTasks: GarboTask[] = [
       sobriety: "sober",
       duplicate: true,
     },
+    { everythingLooks: true },
   ),
   wanderTask(
     "freefight",
@@ -625,6 +629,7 @@ const BarfTurnTasks: GarboTask[] = [
       familiarOptions: {
         mode: "run",
       },
+      everythingLooks: true,
     },
   ),
   {
