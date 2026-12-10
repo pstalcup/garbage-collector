@@ -33,7 +33,8 @@ import {
   turnsNeededForNextAdventure,
 } from "../resources/stillsuit";
 import { globalOptions } from "../config";
-import { everythingLooksEquipment } from "../resources/blackSunglasses";
+import { equipEverythingLooksEquipment } from "../resources/blackSunglasses";
+import { canOpenRedPresent } from "../familiar/lib";
 import { estimatedGarboTurns } from "../turns";
 
 const famExpValue = new Map<Familiar, Delayed<number>>([
@@ -87,9 +88,7 @@ export function freeFightOutfit(
   );
 
   // After the spec, so these never take a slot that a peridot or BCZ target needs
-  if (options.everythingLooks) {
-    for (const item of everythingLooksEquipment()) outfit.equip(item);
-  }
+  if (options.everythingLooks) equipEverythingLooksEquipment(outfit);
 
   if (location.environment === "underwater") outfit.modifier.push("+sea");
 
@@ -101,6 +100,11 @@ export function freeFightOutfit(
       outfit,
     ),
   );
+
+  // Opening a big red present grants Everything Looks Red
+  if (outfit.familiar === $familiar`Crimbo Shrub` && canOpenRedPresent()) {
+    equipEverythingLooksEquipment(outfit);
+  }
   const mode =
     location === $location`The Deep Machine Tunnels`
       ? BonusEquipMode.DMT
